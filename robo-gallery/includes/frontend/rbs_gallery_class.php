@@ -1,7 +1,7 @@
 <?php
 /* 
 *      Robo Gallery     
-*      Version: 6.0.0 - 27445
+*      Version: 6.0.1 - 74980
 *      By Robosoft
 *
 *      Contact: https://robogallery.co/ 
@@ -36,8 +36,8 @@ class roboGallery{
  		if( !is_array($attr) || !isset($attr['id']) ) return ; 		
 		
 		$attr['id'] = (int) $attr['id'];
-		if( !$attr['id'] ) return '';
-		
+		if( !$attr['id'] ) return;
+
  		$this->attr = $attr;
  		$this->galleryId = 'rbs_gallery_'.uniqid();	
 		$this->id = $attr['id'];

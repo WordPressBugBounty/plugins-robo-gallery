@@ -3,8 +3,8 @@ Contributors: gallerysupport, robosoft
 Donate link: https://robogallery.co/#pricing
 Tags: gallery, photo gallery, image gallery, wordpress gallery plugin, responsive gallery
 Requires at least: 3.3
-Tested up to: 7.1
-Stable tag: 6.0.0
+Tested up to: 7.2
+Stable tag: 6.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -279,6 +279,12 @@ Plugin implemented in native WordPress style. All code is implemented based on W
 If any problem occurs, please contact us.
 
 == Changelog ==
+
+= 6.0.1 (11-12-2026) =
+* Compatibility with WordPress 7.2.
+* Album galleries are shown in the order set in the album manager.
+* Access settings of galleries made in earlier versions are read correctly.
+* Minor fixes.
 
 = 6.0.0 (24-11-2026) =
 * New gallery dialog: content source (media library, YouTube, posts) and layout; classic types on the Legacy tab.
@@ -896,5 +902,8 @@ If any problem occurs, please contact us.
 
 == Upgrade Notice ==
 
-= 6.0.0 (24-11-2026) =
-* A major update: new gallery dialog, media manager, slider, Post Grid, themes, likes and comments, client proofing and SEO settings. Existing galleries keep their settings and look the same; the classic types are on the Legacy tab.
+= 6.0.1 (11-12-2026) =
+* Compatibility with WordPress 7.2.
+* Album galleries are shown in the order set in the album manager.
+* Access settings of galleries made in earlier versions are read correctly.
+* Minor fixes.

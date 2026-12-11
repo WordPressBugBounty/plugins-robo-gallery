@@ -1,7 +1,7 @@
 <?php
 /* 
 *      Robo Gallery     
-*      Version: 6.0.0 - 27445
+*      Version: 6.0.1 - 74980
 *      By Robosoft
 *
 *      Contact: https://robogallery.co/ 
@@ -49,9 +49,14 @@ class ExcludeListManager
             return false; // another handler has denied the update
         }
 
-        if (PluginConstants::OPTIONS_KEY !== $meta_key || ! is_array($meta_value)
-            || ! isset($meta_value[PluginConstants::ACCESS_DIRECT_LINK_ONLY])
-        ) {
+        if (PluginConstants::OPTIONS_KEY !== $meta_key || ! is_array($meta_value)) {
+            return $check;
+        }
+
+        // the access options of the older versions count as the current ones, as for canView()
+        // (GalleryOptions::getStored()): such a gallery written now (an import) stays out of listings
+        $meta_value = GalleryOptions::readLegacyAccess($meta_value);
+        if (! isset($meta_value[PluginConstants::ACCESS_DIRECT_LINK_ONLY])) {
             return $check;
         }
 

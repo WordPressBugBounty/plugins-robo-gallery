@@ -2,7 +2,7 @@
 
 /* 
 *      Robo Gallery     
-*      Version: 6.0.0 - 27445
+*      Version: 6.0.1 - 74980
 *      By Robosoft
 *
 *      Contact: https://robogallery.co/ 

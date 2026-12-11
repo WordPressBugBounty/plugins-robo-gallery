@@ -1,7 +1,7 @@
 <?php
 /* 
 *      Robo Gallery     
-*      Version: 6.0.0 - 27445
+*      Version: 6.0.1 - 74980
 *      By Robosoft
 *
 *      Contact: https://robogallery.co/ 
@@ -28,6 +28,10 @@ defined('WPINC') || exit;
  */
 class AlbumHierarchy
 {
+    /* the order of the hierarchy window (restapi\models\AlbumTree), so the robogrid
+       menu and sub-gallery cards show what the user arranged there */
+    const EDITOR_ORDER = array('menu_order' => 'ASC', 'ID' => 'ASC');
+
     /**
      * Visible child galleries of all levels below the root, by parent.
      *
@@ -121,20 +125,21 @@ class AlbumHierarchy
             return array();
         }
 
-        $byParent = self::visibleChildrenByParent($rootId, array('menu_order' => 'ASC'), $maxDepth, true);
+        $byParent = self::visibleChildrenByParent($rootId, self::EDITOR_ORDER, $maxDepth, true);
 
         return self::treeNode($root, $byParent, $maxDepth, 0);
     }
 
     /**
-     * Direct visible published child galleries, newest first.
+     * Direct visible published child galleries, in the hierarchy window's order
+     * (once newest first, which ignored the order arranged there).
      *
      * @param int $rootId
      * @return \WP_Post[]
      */
     public static function directChildren(int $rootId): array
     {
-        $byParent = self::visibleChildrenByParent($rootId, array('date' => 'DESC'), 1, true);
+        $byParent = self::visibleChildrenByParent($rootId, self::EDITOR_ORDER, 1, true);
         return isset($byParent[$rootId]) ? $byParent[$rootId] : array();
     }
 
